@@ -1,0 +1,210 @@
+/* Article stylesheet. Inlined into index.html by build.py.
+   Design notes: claudedocs/HTML_STYLE.md
+   - Text column: 680px at 17px (about 40 full-width characters per line), centered.
+   - Figures: breakout width up to 1040px (the SVG canvas width, 1:1 scale).
+     Below 760px the figure keeps 760px and scrolls sideways, so figure labels
+     never render smaller than about 13px (18px * 760/1040).
+   - Colors: body text #1f2f3f on white (contrast > 12:1), muted #55657a (> 6:1). */
+
+:root{
+  --ink:#1f2f3f;
+  --ink-soft:#35475a;
+  --muted:#55657a;
+  --line:#dfe6ec;
+  --line-strong:#1f2f3f;
+  --link:#245a8f;
+  --link-hover:#15766b;
+  --accent:#168878;
+  --paper:#ffffff;
+  --paper-soft:#f8fafb;
+  --bg:#f2f5f8;
+  --focus:#8cc4e6;
+  --measure:680px;
+  --figure-width:1040px;
+  --figure-min:760px;
+  --gutter:40px;
+}
+
+*{box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:72px;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  margin:0;
+  color:var(--ink);
+  background:var(--bg);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","BIZ UDPGothic","Yu Gothic Medium","Yu Gothic",Meiryo,system-ui,sans-serif;
+  font-size:17px;
+  line-height:1.9;
+  letter-spacing:.02em;
+  overflow-wrap:anywhere;
+  font-kerning:normal;
+}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{color:var(--link-hover)}
+button,select{font:inherit}
+button{cursor:pointer}
+strong{font-weight:700}
+
+/* ---- frame ------------------------------------------------------------ */
+.topbar{
+  height:48px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:0 max(20px,calc((100% - var(--figure-width))/2));
+  background:var(--line-strong);color:#fff;font-size:13px;letter-spacing:.04em;
+}
+.topbar a{color:inherit;text-decoration:none;opacity:.92}
+.topbar a:hover{opacity:1;color:#fff}
+main{
+  max-width:calc(var(--figure-width) + var(--gutter)*2);
+  margin:auto;
+  padding:56px var(--gutter) 96px;
+  background:var(--paper);
+  box-shadow:0 0 0 1px #e4eaf0;
+}
+
+/* ---- text column ------------------------------------------------------ */
+.article-header,
+.article-header+p,
+.toc,
+section>h2,
+section>p,
+p.caption{
+  max-width:var(--measure);
+  margin-left:auto;
+  margin-right:auto;
+}
+.article-header{padding-bottom:8px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--muted);margin:0 0 14px}
+h1{
+  font-size:clamp(26px,2.4vw + 10px,38px);
+  line-height:1.45;letter-spacing:-.005em;font-weight:700;
+  margin:0 0 14px;
+}
+.edition{color:var(--accent);font-size:14px;letter-spacing:.04em;margin:0}
+.article-header+p{
+  font-size:16.5px;line-height:1.85;color:var(--ink-soft);
+  margin-top:26px;margin-bottom:0;
+  padding-left:16px;border-left:3px solid var(--line);
+}
+section{margin-top:64px}
+section>h2{
+  font-size:24px;line-height:1.5;letter-spacing:.01em;font-weight:700;
+  border-top:2px solid var(--line-strong);
+  padding-top:22px;margin-top:0;margin-bottom:26px;
+}
+section h2:target{outline:none}
+section>p{
+  margin-top:0;margin-bottom:1.55em;
+  text-align:justify;
+  line-break:strict;
+  hanging-punctuation:allow-end;
+}
+section>p:last-child{margin-bottom:0}
+
+/* ---- figures ---------------------------------------------------------- */
+figure{
+  max-width:var(--figure-width);
+  margin:40px auto 40px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 2px 14px #1f2f3f0a;
+}
+.svg-wrap{overflow-x:auto;overscroll-behavior-x:contain;background:var(--paper);outline-offset:-3px}
+.svg-wrap>svg{display:block;width:100%;max-width:var(--figure-width);min-width:var(--figure-min);height:auto;margin:auto}
+figcaption{
+  display:flex;justify-content:space-between;gap:16px;align-items:center;
+  padding:12px 18px;border-top:1px solid var(--line);background:var(--paper-soft);
+  font-size:14.5px;color:var(--ink-soft);line-height:1.6;letter-spacing:.01em;
+}
+.zoom-button{
+  font-size:13px;border:1px solid #c9d6e2;background:var(--paper);color:var(--link);
+  white-space:nowrap;border-radius:6px;padding:6px 11px;
+}
+.zoom-button:hover{background:#eaf1f8}
+.zoom-button:focus-visible,a:focus-visible,summary:focus-visible,.svg-wrap:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* ---- table of contents ------------------------------------------------ */
+.toc{
+  margin-top:32px;margin-bottom:8px;
+  border:1px solid var(--line);border-radius:9px;background:var(--paper-soft);
+  padding:14px 22px;font-size:15px;line-height:1.7;
+}
+.toc details+details{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+summary{cursor:pointer;color:var(--ink);font-weight:700}
+ol{padding-left:26px}
+.toc ol{margin:10px 0 4px;columns:2;column-gap:36px}
+.toc li{break-inside:avoid;margin:5px 0}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.toc .figure-list{font-size:13.5px;color:var(--ink-soft)}
+.skip-link{position:absolute;left:10px;top:-60px;background:var(--paper);padding:8px}
+.skip-link:focus{top:5px;z-index:99}
+
+/* ---- zoom dialog ------------------------------------------------------ */
+dialog{
+  width:min(96vw,1460px);height:94vh;max-width:none;max-height:none;
+  padding:0;border:0;border-radius:12px;box-shadow:0 20px 100px #10283a66;background:#eef2f6;
+}
+dialog::backdrop{background:#0d2038b3;backdrop-filter:blur(4px)}
+.dialog-toolbar{
+  position:sticky;top:0;display:flex;gap:20px;align-items:center;
+  padding:12px 20px;line-height:1.4;background:var(--paper);border-bottom:1px solid var(--line);z-index:1;
+}
+.dialog-toolbar h2{border:0;font-size:16px;padding:0;margin:0;flex:1;letter-spacing:.01em}
+.dialog-toolbar label{font-size:13px;color:var(--muted)}
+.dialog-toolbar select{padding:6px;background:var(--paper);border:1px solid #bacbd8;border-radius:5px;color:var(--ink)}
+.dialog-toolbar button{padding:6px 13px;border:1px solid #bacbd8;background:var(--paper);border-radius:5px;font-size:14px;color:var(--ink)}
+#dialog-viewport{overflow:auto;height:calc(94vh - 62px);padding:22px}
+#dialog-content{margin:auto;width:fit-content;min-width:0}
+#dialog-content>svg{display:block;max-width:none;height:auto;background:var(--paper);box-shadow:0 5px 26px #18354a17}
+body.dialog-open{overflow:hidden}
+
+/* ---- responsive ------------------------------------------------------- */
+@media(max-width:1023px){
+  :root{--gutter:32px;--measure:660px}
+  body{font-size:16.5px}
+  main{padding-top:44px;padding-bottom:72px}
+}
+@media(max-width:720px){
+  :root{--gutter:18px}
+  body{font-size:16px;line-height:1.85;letter-spacing:.015em}
+  main{padding-top:28px;padding-bottom:56px;box-shadow:none}
+  .topbar{padding:0 18px}
+  h1{font-size:25px}
+  section{margin-top:48px}
+  section>h2{font-size:21px;padding-top:18px;margin-bottom:20px}
+  .article-header+p{font-size:15.5px}
+  .toc{padding:12px 16px;font-size:14.5px}
+  .toc ol{columns:1}
+  figure{margin:30px auto;border-radius:8px}
+  figcaption{padding:10px 12px;font-size:13px;gap:8px}
+  .zoom-button{font-size:12px;padding:5px 8px}
+  .dialog-toolbar{gap:8px;padding:10px}
+  .dialog-toolbar h2{font-size:13px}
+  .dialog-toolbar label{font-size:0}
+  .dialog-toolbar select{font-size:12px}
+  #dialog-viewport{padding:10px;height:calc(94vh - 54px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---- print ------------------------------------------------------------ */
+@media print{
+  body{background:#fff;font-size:10.5pt;line-height:1.75;letter-spacing:.01em}
+  main{max-width:none;padding:0;box-shadow:none}
+  .topbar,.toc,.zoom-button,dialog,.skip-link{display:none!important}
+  h1{font-size:22pt}
+  section>h2{font-size:15pt;padding-top:14pt;margin-bottom:12pt}
+  section{margin-top:22pt}
+  section>p{max-width:none;orphans:3;widows:3}
+  .article-header,.article-header+p,section>h2,section>p{max-width:none}
+  figure{break-inside:avoid;box-shadow:none;border-radius:0;margin:14pt 0;max-width:none}
+  .svg-wrap{overflow:visible}
+  .svg-wrap>svg{min-width:0!important;max-width:100%;width:100%}
+  figcaption{font-size:9pt;padding:6pt}
+  a{color:inherit}
+}
