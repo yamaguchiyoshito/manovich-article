@@ -1,5 +1,16 @@
 # 閲覧・編集・再生成
 
+## ダウンロード
+
+GitHub の Releases から次の2ファイルを取得できる。
+
+| ファイル | 内容 |
+|---|---|
+| manovich-language-of-new-media.html | 全40図を内包した単一 HTML。ダウンロードしてブラウザで開くだけで読める |
+| manovich-figures-svg.zip | 公開用 SVG 40点、FIGURES.md、figures.json |
+
+配布ファイルは `python3 build.py --dist` で `dist/` に生成する（`dist/` は git 管理外）。
+
 ## 閲覧
 
 index.html を開く。全40図、本文、スタイル、拡大表示の処理を一つの HTML に収録している。外部サービスやインターネット接続は不要である。

@@ -3,9 +3,10 @@
 python build.py                           HTML only (stdlib)
 python build.py --figures                 figures and HTML (fonttools)
 python build.py --figures --refresh-fonts  update bundled subsets from Noto CJK
+python build.py --dist                    also write dist/ (standalone HTML + figures zip)
 """
 from pathlib import Path
-import argparse, html, importlib, json, re, sys
+import argparse, html, importlib, json, re, shutil, sys, zipfile
 import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parent
 SVGNS='{http://www.w3.org/2000/svg}'
@@ -74,7 +75,17 @@ def build():
     (ROOT/'figures.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
     print(f'HTML: {len(figures)} figures; {len(result.encode("utf-8")):,} bytes; all SVG/CSS/JS inline')
 
+def dist():
+    """Write distributable files: the standalone HTML and a zip of the public SVG figures."""
+    out=ROOT/'dist'; out.mkdir(exist_ok=True)
+    shutil.copyfile(ROOT/'index.html',out/'manovich-language-of-new-media.html')
+    with zipfile.ZipFile(out/'manovich-figures-svg.zip','w',zipfile.ZIP_DEFLATED) as z:
+        for svg in sorted((ROOT/'figures').glob('fig-*.svg')): z.write(svg,f'figures/{svg.name}')
+        z.write(ROOT/'FIGURES.md','FIGURES.md'); z.write(ROOT/'figures.json','figures.json')
+    for f in sorted(out.iterdir()): print(f'dist: {f.name} {f.stat().st_size:,} bytes')
+
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(); parser.add_argument('--figures',action='store_true'); parser.add_argument('--refresh-fonts',action='store_true'); args=parser.parse_args()
+    parser=argparse.ArgumentParser(); parser.add_argument('--figures',action='store_true'); parser.add_argument('--refresh-fonts',action='store_true'); parser.add_argument('--dist',action='store_true'); args=parser.parse_args()
     if args.figures: regenerate_figures(args.refresh_fonts)
     build()
+    if args.dist: dist()
