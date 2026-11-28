@@ -1,9 +1,9 @@
 /* Article stylesheet. Inlined into index.html by build.py.
    Design notes: claudedocs/HTML_STYLE.md
    - Text column: 680px at 17px (about 40 full-width characters per line), centered.
-   - Figures: breakout width up to 1040px (the SVG canvas width, 1:1 scale).
-     Below 760px the figure keeps 760px and scrolls sideways, so figure labels
-     never render smaller than about 13px (18px * 760/1040).
+   - Figures: same width as the text column (680px), i.e. about 0.65 of the
+     1040px SVG canvas; details are read in the zoom dialog. Below 640px the
+     figure keeps 640px and scrolls sideways (labels stay above 11px).
    - Colors: body text #1f2f3f on white (contrast > 12:1), muted #55657a (> 6:1). */
 
 :root{
@@ -20,8 +20,8 @@
   --bg:#f2f5f8;
   --focus:#8cc4e6;
   --measure:680px;
-  --figure-width:1040px;
-  --figure-min:760px;
+  --figure-width:var(--measure);
+  --figure-min:640px;
   --gutter:40px;
 }
 
@@ -52,13 +52,13 @@ strong{font-weight:700}
 /* ---- frame ------------------------------------------------------------ */
 .topbar{
   height:48px;display:flex;align-items:center;justify-content:space-between;gap:20px;
-  padding:0 max(20px,calc((100% - var(--figure-width))/2));
+  padding:0 max(20px,calc((100% - 1040px)/2));
   background:var(--line-strong);color:#fff;font-size:13px;letter-spacing:.04em;
 }
 .topbar a{color:inherit;text-decoration:none;opacity:.92}
 .topbar a:hover{opacity:1;color:#fff}
 main{
-  max-width:calc(var(--figure-width) + var(--gutter)*2);
+  max-width:calc(1040px + var(--gutter)*2);
   margin:auto;
   padding:56px var(--gutter) 96px;
   background:var(--paper);
@@ -115,7 +115,7 @@ figure{
   box-shadow:0 2px 14px #1f2f3f0a;
 }
 .svg-wrap{overflow-x:auto;overscroll-behavior-x:contain;background:var(--paper);outline-offset:-3px}
-.svg-wrap>svg{display:block;width:100%;max-width:var(--figure-width);min-width:var(--figure-min);height:auto;margin:auto}
+.svg-wrap>svg{display:block;width:100%;min-width:var(--figure-min);height:auto;margin:auto}
 figcaption{
   display:flex;justify-content:space-between;gap:16px;align-items:center;
   padding:12px 18px;border-top:1px solid var(--line);background:var(--paper-soft);
@@ -141,7 +141,6 @@ ol{padding-left:26px}
 .toc li{break-inside:avoid;margin:5px 0}
 .toc a{text-decoration:none}
 .toc a:hover{text-decoration:underline}
-.toc .figure-list{font-size:13.5px;color:var(--ink-soft)}
 .skip-link{position:absolute;left:10px;top:-60px;background:var(--paper);padding:8px}
 .skip-link:focus{top:5px;z-index:99}
 
@@ -202,7 +201,7 @@ body.dialog-open{overflow:hidden}
   section{margin-top:22pt}
   section>p{max-width:none;orphans:3;widows:3}
   .article-header,.article-header+p,section>h2,section>p{max-width:none}
-  figure{break-inside:avoid;box-shadow:none;border-radius:0;margin:14pt 0;max-width:none}
+  figure{break-inside:avoid;box-shadow:none;border-radius:0;margin:14pt auto;max-width:none}
   .svg-wrap{overflow:visible}
   .svg-wrap>svg{min-width:0!important;max-width:100%;width:100%}
   figcaption{font-size:9pt;padding:6pt}

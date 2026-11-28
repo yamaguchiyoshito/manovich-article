@@ -60,8 +60,7 @@ def build():
         body.append('<p>'+inline(' '.join(paragraph))+'</p>')
     if toc: body.append('</section>')
     chapterlinks=''.join(f'<li><a href="#{ident}">{inline(name)}</a></li>' for ident,name in toc)
-    figlinks=''.join(f'<li><a href="#{ident}">{inline(label)}</a></li>' for ident,label in sorted(figures))
-    nav=f'<nav aria-label="記事内の目次" class="toc"><details open><summary>記事の目次</summary><ol>{chapterlinks}</ol></details><details><summary>図の一覧（{len(figures)}点）</summary><ol class="figure-list">{figlinks}</ol></details></nav>'
+    nav=f'<nav aria-label="記事内の目次" class="toc"><details open><summary>記事の目次</summary><ol>{chapterlinks}</ol></details></nav>'
     body.insert(2,nav)
     body[0]=body[0].replace('EDITION_PLACEHOLDER',f'{len(figures)}の図解で読む / 図版改訂版')
     css=(ROOT/'scripts/article.css').read_text(encoding='utf-8'); js=(ROOT/'scripts/article.js').read_text(encoding='utf-8')
