@@ -7,7 +7,7 @@ GitHub の Releases から次の2ファイルを取得できる。
 | ファイル | 内容 |
 |---|---|
 | manovich-language-of-new-media.html | 全40図を内包した単一 HTML。ダウンロードしてブラウザで開くだけで読める |
-| manovich-figures-svg.zip | 公開用 SVG 40点、FIGURES.md、figures.json |
+| manovich-figures.zip | 公開用 SVG 40点、PNG 40点（幅 2080px）、FIGURES.md、figures.json |
 
 配布ファイルは `python3 build.py --dist` で `dist/` に生成する（`dist/` は git 管理外）。
 
@@ -26,6 +26,7 @@ ARTICLE.md は解説記事の正本であり、figures/ の SVG を相対パス�
 | FIGURE_RULES.md | 図版の統一ルール（帯、題・副題・注記、文字、色、線、検証） |
 | index.html | 全40図を内包した単一 HTML |
 | figures/fig-01.svg〜fig-40.svg | 閲覧・配布用の SVG。表示文字をパス化 |
+| figures/png/fig-01.png〜fig-40.png | 借用しやすい PNG 版（幅 2080px、SVG の2倍）。`build.py --png` で生成 |
 | sources/svg/fig-01.svg〜fig-40.svg | 文字を編集できる SVG |
 | sources/geometry.json | パス化時に記録した各ラベルの描画領域 |
 | scripts/figures_01_12.py 他 | 図ごとの個別レイアウト（13〜24、25〜35、36〜40 も同様） |
@@ -85,6 +86,14 @@ python3 build.py
 直接編集後に `build.py --figures` を実行すると、専用コードの内容で編集用 SVG が上書きされる。
 
 図に新しい文字を追加して同梱フォントにグリフがない場合、パス化が停止する。Noto Sans CJK JP 2.004（notofonts/noto-cjk の Sans/OTF/Japanese）の Regular と Bold のパスを `MANOVICH_FONT_REGULAR` と `MANOVICH_FONT_BOLD` に指定し、`build.py --figures --refresh-fonts` を実行する。同じ版を使えば既存図の字形は変わらない。
+
+## PNG を生成する
+
+rsvg-convert（librsvg）が必要である。macOS は `brew install librsvg`、Debian 系は `apt install librsvg2-bin`。
+
+```bash
+python3 build.py --png
+```
 
 ## 描画を確認する
 

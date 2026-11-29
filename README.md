@@ -8,6 +8,7 @@
 |---|---|
 | ブラウザで読む | https://yamaguchiyoshito.github.io/manovich-article/ |
 | 単一 HTML をダウンロードして読む | [Releases](https://github.com/yamaguchiyoshito/manovich-article/releases) の `manovich-language-of-new-media.html`（全 40 図を内包、外部接続不要） |
+| 図だけを使う | Releases の `manovich-figures.zip`（SVG と PNG の各 40 点）。出典表示は [LICENSE-CONTENT.md](LICENSE-CONTENT.md) の書式で |
 | Markdown で読む | [ARTICLE.md](ARTICLE.md)（記事の正本。図は `figures/` の SVG） |
 
 ## 構成
@@ -16,7 +17,7 @@
 |---|---|
 | ARTICLE.md | 記事の正本（約 14,600 字、40 図）。序論、原著第 1〜6 章の解説、応用 I・II、結論 |
 | index.html | 記事と全図を一つにまとめた HTML。`build.py` が生成する |
-| figures/ | 公開用の SVG 40 点（文字はパス化済み） |
+| figures/ | 公開用の SVG 40 点（文字はパス化済み）。`figures/png/` に幅 2080px の PNG 版。画像単独で借用する場合はこちらを使える |
 | sources/svg/ | 文字を編集できる SVG |
 | scripts/ | 図版の生成コード、共通描画部品、パス化、ルール検査 |
 | fonts/ | 図版再生成用のフォントサブセット（Noto Sans CJK JP 2.004、OFL） |

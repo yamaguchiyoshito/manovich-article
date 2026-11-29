@@ -1,6 +1,6 @@
 # 記事本文と図版のライセンス
 
-記事本文（ARTICLE.md および index.html の本文）と図版（figures/、sources/svg/、figures.json、および図版を描く scripts/figures_*.py のレイアウト内容）は、クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）ライセンスで公開する。
+記事本文（ARTICLE.md および index.html の本文）と図版（figures/、figures/png/、sources/svg/、figures.json、および図版を描く scripts/figures_*.py のレイアウト内容）は、クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）ライセンスで公開する。
 
 - ライセンス全文: https://creativecommons.org/licenses/by/4.0/legalcode.ja
 - 要約: https://creativecommons.org/licenses/by/4.0/deed.ja
