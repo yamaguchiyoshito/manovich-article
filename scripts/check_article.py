@@ -1,9 +1,9 @@
-"""Check README.md and the figure sources against WRITING_RULES.md (incl. §1.5 style) and FIGURE_RULES.md.
+"""Check ARTICLE.md and the figure sources against WRITING_RULES.md (incl. §1.5 style) and FIGURE_RULES.md.
 
 python scripts/check_article.py          report violations, exit 1 if any
 python scripts/check_article.py --quiet  print only the summary line
 
-Standard library only. Reads README.md, sources/svg/fig-*.svg, sources/geometry.json.
+Standard library only. Reads ARTICLE.md, sources/svg/fig-*.svg, sources/geometry.json.
 """
 from pathlib import Path
 import argparse, json, re, sys
@@ -112,7 +112,7 @@ def check_geometry(rep, figs):
 
 
 def check_readme(rep, figs):
-    lines = (ROOT / 'README.md').read_text(encoding='utf-8').splitlines()
+    lines = (ROOT / 'ARTICLE.md').read_text(encoding='utf-8').splitlines()
     used = {}
     section = None
     figs_in_section = 0
@@ -122,7 +122,7 @@ def check_readme(rep, figs):
         if not line:
             continue
         if line.startswith('### ') or line.startswith('- ') or line.startswith('|'):
-            rep.add(f'README.md:{i}', 'build.py が解釈しない記法（###・箇条書き・表）')
+            rep.add(f'ARTICLE.md:{i}', 'build.py が解釈しない記法（###・箇条書き・表）')
         if line.startswith('## '):
             section = line[3:]
             figs_in_section = 0
@@ -133,30 +133,30 @@ def check_readme(rep, figs):
             label, path, num = m.group(1), m.group(2), int(m.group(3))
             figs_in_section += 1
             if figs_in_section > MAX_FIGS_PER_SECTION:
-                rep.add(f'README.md:{i}', f'節「{section}」の図が{MAX_FIGS_PER_SECTION}点を超える')
+                rep.add(f'ARTICLE.md:{i}', f'節「{section}」の図が{MAX_FIGS_PER_SECTION}点を超える')
             if last_was_figure:
-                rep.add(f'README.md:{i}', '図と図の間に本文がない')
+                rep.add(f'ARTICLE.md:{i}', '図と図の間に本文がない')
             if num in used:
-                rep.add(f'README.md:{i}', f'FIG {num:02d} が重複（先出 {used[num]} 行）')
+                rep.add(f'ARTICLE.md:{i}', f'FIG {num:02d} が重複（先出 {used[num]} 行）')
             used[num] = i
             if not (ROOT / path).exists():
-                rep.add(f'README.md:{i}', f'{path} がない')
+                rep.add(f'ARTICLE.md:{i}', f'{path} がない')
             # caption must follow on the next non-empty line
             j = i
             while j < len(lines) and not lines[j].strip():
                 j += 1
             cap = CAPTION_LINE.fullmatch(lines[j].strip()) if j < len(lines) else None
             if not cap:
-                rep.add(f'README.md:{i}', 'キャプション行 *FIG NN｜題* が続いていない')
+                rep.add(f'ARTICLE.md:{i}', 'キャプション行 *FIG NN｜題* が続いていない')
             else:
                 cnum, ctitle = int(cap.group(1)), cap.group(2)
                 expected = f'FIG {num:02d}｜{figs[num]["title"]}' if num in figs else None
                 if cnum != num:
-                    rep.add(f'README.md:{j}', f'キャプション番号 {cnum:02d} が図 {num:02d} と異なる')
+                    rep.add(f'ARTICLE.md:{j}', f'キャプション番号 {cnum:02d} が図 {num:02d} と異なる')
                 if expected and f'FIG {cnum:02d}｜{ctitle}' != expected:
-                    rep.add(f'README.md:{j}', f'キャプション「{ctitle}」が SVG の題「{figs[num]["title"]}」と異なる')
+                    rep.add(f'ARTICLE.md:{j}', f'キャプション「{ctitle}」が SVG の題「{figs[num]["title"]}」と異なる')
                 if label != f'FIG {cnum:02d}｜{ctitle}':
-                    rep.add(f'README.md:{i}', f'画像の代替文「{label}」がキャプションと異なる')
+                    rep.add(f'ARTICLE.md:{i}', f'画像の代替文「{label}」がキャプションと異なる')
             last_was_figure = True
             continue
         if CAPTION_LINE.fullmatch(line):
@@ -165,12 +165,12 @@ def check_readme(rep, figs):
         if section and section != '原典' and not line.startswith('#'):
             for bad, good in FORBIDDEN_TERMS.items():
                 if bad in line:
-                    rep.add(f'README.md:{i}', f'表記「{bad}」→「{good}」')
+                    rep.add(f'ARTICLE.md:{i}', f'表記「{bad}」→「{good}」')
             if '→' in line:
-                rep.add(f'README.md:{i}', '本文に「→」を使っている')
+                rep.add(f'ARTICLE.md:{i}', '本文に「→」を使っている')
     missing = sorted(set(figs) - set(used))
     if missing:
-        rep.add('README.md', '未使用の図: ' + ', '.join(f'{n:02d}' for n in missing))
+        rep.add('ARTICLE.md', '未使用の図: ' + ', '.join(f'{n:02d}' for n in missing))
 
 # ---- WRITING_RULES.md §1.5 --------------------------------------------------
 STYLE_FORBIDDEN = ('重要なのは', '注目すべき', '私たち', 'あなた', '！', '驚くべき', '鮮やか', '見事', '言い換えれば')
@@ -194,7 +194,7 @@ def split_sentences(paragraph):
 
 
 def check_style(rep):
-    lines = (ROOT / 'README.md').read_text(encoding='utf-8').splitlines()
+    lines = (ROOT / 'ARTICLE.md').read_text(encoding='utf-8').splitlines()
     section = None
     first_paragraph = False
     per_section = {}
@@ -211,7 +211,7 @@ def check_style(rep):
             continue
         if section is None or section.split('｜')[0] in SKIP_SECTIONS:
             continue
-        where = f'README.md:{i}'
+        where = f'ARTICLE.md:{i}'
         sents = split_sentences(line)
         if first_paragraph:
             if sents and sents[0].startswith(('原著第', '本書は', 'ここからは')):
@@ -252,7 +252,7 @@ def check_style(rep):
             rep.add(where, '「本稿」が節に三回以上')
         if per_section['か。'] == 2:
             rep.add(where, '修辞疑問が節に二つ以上')
-    text = (ROOT / 'README.md').read_text(encoding='utf-8')
+    text = (ROOT / 'ARTICLE.md').read_text(encoding='utf-8')
     for surname, full in FULL_NAMES.items():
         pos = text.find(surname)
         if pos == -1:
@@ -260,7 +260,7 @@ def check_style(rep):
         head = len(full) - len(surname)
         if text[pos - head:pos + len(surname)] != full:
             line_no = text.count('\n', 0, pos) + 1
-            rep.add(f'README.md:{line_no}', f'人名の初出がフルネームでない: {surname}（{full}）')
+            rep.add(f'ARTICLE.md:{line_no}', f'人名の初出がフルネームでない: {surname}（{full}）')
 
 
 def main():

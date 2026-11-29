@@ -1,4 +1,4 @@
-"""Build one offline HTML from README.md and SVG figures.
+"""Build one offline HTML from ARTICLE.md and SVG figures.
 
 python build.py                           HTML only (stdlib)
 python build.py --figures                 figures and HTML (fonttools)
@@ -31,7 +31,7 @@ def regenerate_figures(refresh_fonts=False):
     print(f'Generated {len(geometry)} diagrams: outlined and editable SVG')
 
 def build():
-    lines=(ROOT/'README.md').read_text(encoding='utf-8').splitlines()
+    lines=(ROOT/'ARTICLE.md').read_text(encoding='utf-8').splitlines()
     body=[]; toc=[]; figures=[]; i=0; title=''
     while i<len(lines):
         line=lines[i].strip(); i+=1

@@ -1,7 +1,7 @@
 # 計画書｜『ニューメディアの言語』解説記事の全体構成・執筆ルール・図版統一ルール
 
 作成日: 2026-11-27　／　実施状況: Phase 0〜3 を同日に実施（下記「実施記録」参照）
-対象: `README.md`（記事正本）、`figures/fig-01〜35.svg`、`scripts/`、`build.py`
+対象: `ARTICLE.md`（記事正本）、`figures/fig-01〜35.svg`、`scripts/`、`build.py`
 原典: Lev Manovich, *The Language of New Media*, MIT Press, 2001.
 著者公式ページ: https://manovich.net/index.php/projects/language-of-new-media
 　・公式ページに目次の掲載はない。全文PDFのリンクと、日本語訳（みすず書房、2013）を含む翻訳一覧がある。
@@ -33,7 +33,7 @@
 **目的**: 原典の章構成に沿って全体を読み通せる解説記事にする。35図を論理展開の中で使い、各図が「本文のどの問いに答えるか」を明示する。
 
 **成果物**
-1. `README.md` 改訂版（記事正本、原典解説部 約9,000〜10,000字 + 応用部 約2,000字 + 序論・結論）
+1. `ARTICLE.md` 改訂版（記事正本、原典解説部 約9,000〜10,000字 + 応用部 約2,000字 + 序論・結論）
 2. `WRITING_RULES.md`（執筆ルール、本計画書 §4 を独立ファイル化）
 3. `FIGURE_RULES.md`（図版統一ルール、§5 を独立ファイル化）
 4. `scripts/check_article.py`（ルールの機械検査: キャプション一致・注記分類・文字サイズ・色トークン・掲載順）
@@ -264,7 +264,7 @@ Phase 1 と Phase 2 は独立に進められる（図スクリプトと README �
 
 - Phase 0: `scripts/check_article.py` を作成。原典 PDF は後日ユーザーの許可を得て取得し、目次と主要な記述を照合した（VALIDATION.md 参照）。`build.py` は拡張せず、README は `##` と段落のみで書いた。
 - Phase 1: `svgkit.py` に題・副題・注記の検査を追加。35図の題（FIG 02・04・10・12・26）、副題（13〜24 に句点、31〜35 の分類語除去）、注記（全図を「分類｜本文。」に統一）、文字サイズ（5段階）を修正し再生成。全図で文字の重なりなし。
-- Phase 2: README.md を全面改稿（約11,500字）。FIG 22 を第1章末へ移動。応用章は1節6図の上限に合わせて応用I・IIに分割。
+- Phase 2: ARTICLE.md を全面改稿（約11,500字）。FIG 22 を第1章末へ移動。応用章は1節6図の上限に合わせて応用I・IIに分割。
 - Phase 3: `WRITING_RULES.md`・`FIGURE_RULES.md` を配置。`FIGURES.md`・`VALIDATION.md`・`REPOSITORY.md` を更新。検査スクリプト 0 件。
 - §7 の判断事項: 図番号維持、35図固定、応用章維持、`build.py` 拡張なしは既定で進めた。PDF 取得はユーザーの許可を得て実施した。
 - 追加（同日）: 図を置く条件（必要性の五試験）を `FIGURE_RULES.md` §0 に定め、候補判定（`claudedocs/FIGURE_CANDIDATES.md`）で採用した FIG 36〜40 を追加した。§2 の「新規図の候補」のうち「ナビゲーターと探検家」は試験により却下、「デジタルの神話」は保留。フォントサブセットは Noto Sans CJK JP 2.004 から再作成した。

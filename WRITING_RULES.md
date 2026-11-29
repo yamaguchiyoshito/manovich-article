@@ -1,6 +1,6 @@
 # 執筆ルール
 
-`README.md`（記事正本）に適用する。機械検査できる項目は `python scripts/check_article.py` が検査する。
+`ARTICLE.md`（記事正本）に適用する。機械検査できる項目は `python scripts/check_article.py` が検査する。
 
 ## 1. 文体
 
